@@ -15,7 +15,7 @@ const nevera = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://magnumkare.in'),
+  metadataBase: new URL('https://www.magnumkare.in'),
   title: {
     default: 'Digital Marketing Agency in India | MagnumKare',
     template: '%s | MagnumKare'
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://magnumkare.in',
+    url: 'https://www.magnumkare.in',
     siteName: 'MagnumKare',
     title: 'Digital Marketing Agency in India | MagnumKare',
     description: 'MagnumKare is a full-service digital agency in India offering SEO, social media management, website development, ERP software solutions, and Google/Meta ads.',
@@ -55,8 +55,8 @@ const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "MagnumKare",
-  "image": "https://magnumkare.in/hero-image.png",
-  "url": "https://magnumkare.in",
+  "image": "https://www.magnumkare.in/hero-image.png",
+  "url": "https://www.magnumkare.in",
   "telephone": "+918707665217",
   "email": "vivek@magnumkare.com",
   "address": {
@@ -79,8 +79,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "MagnumKare",
-  "url": "https://magnumkare.in",
-  "logo": "https://magnumkare.in/hero-image.png",
+  "url": "https://www.magnumkare.in",
+  "logo": "https://www.magnumkare.in/hero-image.png",
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer service",

@@ -30,7 +30,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     openGraph: {
       title: `${service.title} Services India | MagnumKare`,
       description: service.desc,
-      url: `https://magnumkare.in/services/${service.slug}`,
+      url: `https://www.magnumkare.in/services/${service.slug}`,
       images: [
         {
           url: '/service-image.png',
@@ -61,19 +61,19 @@ export default async function ServicePage(props: { params: Promise<{ slug: strin
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://magnumkare.in"
+        "item": "https://www.magnumkare.in"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Services",
-        "item": "https://magnumkare.in/#services"
+        "item": "https://www.magnumkare.in/#services"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": service.title,
-        "item": `https://magnumkare.in/services/${service.slug}`
+        "item": `https://www.magnumkare.in/services/${service.slug}`
       }
     ]
   };

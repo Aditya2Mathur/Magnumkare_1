@@ -4,12 +4,53 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ArrowLeft, Globe, ExternalLink, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
+import { Metadata } from 'next';
 
 // Generate static params for all known clients at build time
 export function generateStaticParams() {
   return clientsData.map((client) => ({
     slug: client.slug,
   }));
+}
+
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
+  const client = clientsData.find((c) => c.slug === params.slug);
+
+  if (!client) {
+    return { title: 'Client Project Not Found' };
+  }
+
+  const title = `${client.name} Case Study | Healthcare Digital Transformation`;
+  const description = `${client.description} Check out how MagnumKare delivered elite digital services for ${client.name} including ${client.services.join(', ')}.`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/clients/${client.slug}`,
+    },
+    openGraph: {
+      title: `${title} | MagnumKare`,
+      description,
+      url: `https://www.magnumkare.in/clients/${client.slug}`,
+      type: 'website',
+      images: [
+        {
+          url: '/client-image.png',
+          width: 1200,
+          height: 630,
+          alt: `${client.name} Case Study`
+        }
+      ]
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/client-image.png']
+    }
+  };
 }
 
 export default async function ClientPage(props: { params: Promise<{ slug: string }> }) {
@@ -20,8 +61,75 @@ export default async function ClientPage(props: { params: Promise<{ slug: string
     notFound();
   }
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.magnumkare.in"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Projects",
+        "item": "https://www.magnumkare.in/#case-studies"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": client.name,
+        "item": `https://www.magnumkare.in/clients/${client.slug}`
+      }
+    ]
+  };
+
+  const caseStudySchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": `${client.name} Digital Transformation Case Study`,
+    "description": client.description,
+    "image": "https://www.magnumkare.in/client-image.png",
+    "author": {
+      "@type": "Organization",
+      "name": "MagnumKare",
+      "url": "https://www.magnumkare.in"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MagnumKare",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.magnumkare.in/hero-image.png"
+      }
+    },
+    "about": {
+      "@type": "Thing",
+      "name": client.category
+    },
+    "mentions": client.services.map(service => ({
+      "@type": "Thing",
+      "name": service
+    })),
+    "result": client.metrics.map(metric => ({
+      "@type": "PropertyValue",
+      "name": metric.label,
+      "value": metric.value
+    }))
+  };
+
   return (
     <main className="min-h-screen bg-[#050505] relative overflow-hidden flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudySchema) }}
+      />
       <Navbar />
       
       {/* Dynamic Background */}
